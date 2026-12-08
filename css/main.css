@@ -1,0 +1,267 @@
+    h1 {
+        text-align: center;
+    }
+
+    .box {
+        width: 400px;
+        margin: 0 auto;
+        background-color: rgb(40, 126, 255);
+        padding: 15px;
+        border-radius: 8px;
+    }
+
+    input {
+        width: 300px;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+
+    }
+
+    button {
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #todo {
+        background-color: white;
+        border-radius: 10px;
+        margin-top: 20px;
+        padding: 10px;
+    }
+
+    .check {
+        display: block;
+        margin-left: auto;
+    }
+
+    ul {
+        list-style: none;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: white;
+        padding: 10px;
+        margin-top: 10px;
+    }
+
+    .line {
+        text-decoration: line-through;
+    }
+
+    input[type="text"] {
+        width: 300px;
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+    }
+
+    .check {
+        margin-left: auto;
+        margin-right: 10px;
+        cursor: pointer;
+    }
+
+
+    /* rainbow bo'limi */
+
+    .item {
+        border-radius: 8px;
+        animation: rainbowPop 2.2s ease forwards;
+    }
+
+    @keyframes rainbowPop {
+        0% {
+            opacity: 0;
+            transform: translateY(-20px) scale(0.9);
+            background-color: #ff0000;
+            /* 1. Qizil */
+            color: white;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        15% {
+            opacity: 1;
+            transform: translateY(0) scale(1.03);
+            background-color: #ff7f00;
+            /* 2. To'q sariq (Zarg'aldoq) */
+            color: white;
+            box-shadow: 0 0 20px #ff7f00;
+        }
+
+        30% {
+            background-color: #ffff00;
+            /* 3. Sariq */
+            color: black;
+            box-shadow: 0 0 20px #ffff00;
+        }
+
+        45% {
+            background-color: #00ff00;
+            /* 4. Yashil */
+            color: black;
+            box-shadow: 0 0 20px #00ff00;
+        }
+
+        60% {
+            background-color: #00ffff;
+            /* 5. Havorang (Moviy) */
+            color: black;
+            box-shadow: 0 0 20px #00ffff;
+        }
+
+        75% {
+            background-color: #0000ff;
+            /* 6. Ko'k */
+            color: white;
+            box-shadow: 0 0 20px #0000ff;
+        }
+
+        90% {
+            background-color: #8b00ff;
+            /* 7. Binafsha */
+            color: white;
+            box-shadow: 0 0 20px #8b00ff;
+        }
+
+        100% {
+            transform: scale(1);
+            background-color: white;
+            /* Oxirida oq rangga qaytadi */
+            color: black;
+            box-shadow: none;
+        }
+    }
+
+    /* rainbow chetlari */
+
+   @property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.item {
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    background-color: white;
+    animation: rainbowPop 2.2s ease forwards;
+}
+
+.item::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    padding: 5px;
+    border-radius: 18px;
+
+    background: conic-gradient(
+        from var(--angle),
+        red,
+        orange,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        violet,
+        red
+        
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    animation:
+        rainbowSpin 4s linear 2.2s infinite,
+        borderShow 0s linear 2.2s forwards;
+}
+
+@keyframes rainbowSpin {
+    to {
+        --angle: 360deg;
+    }
+}
+
+@keyframes borderShow {
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* media bo'lim */
+@media screen and (max-width: 500px) {
+
+    h1 {
+        text-align: center;
+        font-size: 26px;
+    }
+
+
+
+    .box {
+        width: 90%;
+        max-width: 400px;
+        box-sizing: border-box;
+        margin: 0 auto;
+        padding: 12px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+        
+    }
+
+    button {
+        padding: 10px;
+        font-size: 14px;
+        
+    }
+
+    ul {
+        padding: 5px;
+    
+    }
+
+    .item {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        gap: 5px;
+        font-size: 14px;
+        
+    }
+
+    .check {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+    }
+
+    .item button {
+        flex-shrink: 0;
+    }
+
+    .item::before {
+        border-radius: 12px;
+    }
+}
